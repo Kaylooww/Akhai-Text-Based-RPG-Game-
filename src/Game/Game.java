@@ -456,7 +456,10 @@ public class Game {
                     //TODO battle finale boss (Demon King Din) must correlate to the story
                     battle(player, new Boss.DemonKingDin(), 3);
                     //TODO story ends after winning the battle
-                    proceedToNextChapter();
+                    if(player.getHealth() > 0) {
+                        storyManager.playEndingDialogue();
+                        gameRunning = false; // This ends the game
+                    }
                     break;
                 case 7:
                     int confirm = getIntInput(ColorUtil.brightRedBold("Are you sure you want to quit the game?")+" (Yes [1] | No [0]): ", 0, 1);
@@ -1473,6 +1476,7 @@ public class Game {
                 }
                 delay(2500);
                 battle(player, enemy);
+
             }else if(wave == 1 && maxWave == 3){
                 battle(player, randomizeEliteEnemy());
             }else{

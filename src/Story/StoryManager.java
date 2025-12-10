@@ -6,27 +6,16 @@ import TextFormat.ColorUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Manages the complete story of Akhai
- * Initializes all chapters with dialogues
- * Controls story progression and playback
- */
 public class StoryManager {
     private List<Chapter> chapters;
     private int currentChapter;
 
-    /**
-     * Constructor initializes the complete story
-     */
     public StoryManager() {
         this.chapters = new ArrayList<>();
         this.currentChapter = 1;
         initializeStory();
     }
 
-    /**
-     * Initializes all 6 chapters with complete dialogues
-     */
     private void initializeStory() {
         initChapter1();
         initChapter2();
@@ -36,9 +25,6 @@ public class StoryManager {
         initChapter6();
     }
 
-    /**
-     * Initialize Chapter 1: The Summoned
-     */
     private void initChapter1() {
         Chapter ch1 = new Chapter(1, "The Summoned",
                 "The last thing you remembered was the screech of tires. Then, blinding green light.");
@@ -86,9 +72,6 @@ public class StoryManager {
         chapters.add(ch1);
     }
 
-    /**
-     * Initialize Chapter 2: The Demon King's Grief
-     */
     private void initChapter2() {
         Chapter ch2 = new Chapter(2, "The Demon King's Grief",
                 "Khai reveals the tragic tale of his disciple, Din, and the beloved he lost.");
@@ -148,9 +131,6 @@ public class StoryManager {
         chapters.add(ch2);
     }
 
-    /**
-     * Initialize Chapter 3: The Terrible Price
-     */
     private void initChapter3() {
         Chapter ch3 = new Chapter(3, "The Terrible Price",
                 "The true horror of the Akhai's power is revealed.");
@@ -210,9 +190,6 @@ public class StoryManager {
         chapters.add(ch3);
     }
 
-    /**
-     * Initialize Chapter 4: The Race to the Summit
-     */
     private void initChapter4() {
         Chapter ch4 = new Chapter(4, "The Race to the Summit",
                 "A desperate race against time and Din's corrupted army.");
@@ -264,9 +241,6 @@ public class StoryManager {
         chapters.add(ch4);
     }
 
-    /**
-     * Initialize Chapter 5: The Heart of the Storm
-     */
     private void initChapter5() {
         Chapter ch5 = new Chapter(5, "The Heart of the Storm",
                 "The final confrontation with the Demon King begins.");
@@ -330,10 +304,6 @@ public class StoryManager {
         chapters.add(ch5);
     }
 
-    /**
-     * Initialize Chapter 6: A New Purpose
-     * also the Ending
-     */
     private void initChapter6() {
         Chapter ch6 = new Chapter(6, "A New Purpose",
                 "The final choice that will determine the fate of two worlds.");
@@ -425,11 +395,6 @@ public class StoryManager {
         chapters.add(ch6);
     }
 
-    /**
-     * Plays the specified chapter including intro and all dialogues
-     * Allows user to press ENTER to skip delays and display all dialogue immediately
-     * @param chapterNumber The chapter to play (1-6)
-     */
     public void playChapter(int chapterNumber) {
         if (chapterNumber < 1 || chapterNumber > chapters.size()) {
             System.out.println("Invalid chapter number!");
@@ -457,11 +422,26 @@ public class StoryManager {
         scanner.nextLine();
     }
 
-    /**
-     * Gets a specific chapter
-     * @param chapterNumber The chapter number to retrieve
-     * @return The Chapter object or null if invalid
-     */
+    public void playEndingDialogue() {
+        Chapter ch6 = chapters.get(5);
+        ch6.displayChapterIntro();
+
+        System.out.println(ColorUtil.brightCyanBold("[Press ENTER at any time to skip delays and display all dialogue]\n"));
+
+        try {
+            Thread.sleep(500);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
+        ch6.playDialogues();
+        ch6.setCompleted(true);
+
+        System.out.println(ColorUtil.brightCyanBold("\n\t\t\t[Press ENTER to continue...]"));
+        java.util.Scanner scanner = new java.util.Scanner(System.in);
+        scanner.nextLine();
+    }
+
     public Chapter getChapter(int chapterNumber) {
         if (chapterNumber < 1 || chapterNumber > chapters.size()) {
             return null;
@@ -469,37 +449,21 @@ public class StoryManager {
         return chapters.get(chapterNumber - 1);
     }
 
-    /**
-     * Gets the current chapter number
-     * @return Current chapter number
-     */
     public int getCurrentChapter() {
         return currentChapter;
     }
 
-    /**
-     * Sets the current chapter number
-     * @param chapterNumber New chapter number
-     */
     public void setCurrentChapter(int chapterNumber) {
         this.currentChapter = chapterNumber;
     }
 
-    /**
-     * Gets all chapters
-     * @return List of all chapters
-     */
     public List<Chapter> getChapters() {
         return chapters;
     }
 
-    /**
-     * Checks if the entire story is complete
-     * @return true if all chapters are completed
-     */
     public boolean isStoryComplete() {
-        for (Chapter chapter : chapters) {
-            if (!chapter.isCompleted()) {
+        for(int i = 0; i < chapters.size() - 1; i++) {
+            if (!chapters.get(i).isCompleted()) {
                 return false;
             }
         }
