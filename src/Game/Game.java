@@ -294,11 +294,11 @@ public class Game {
     }
     private String getLevelName(int level) {
         switch(level) {
-            case 1: return ColorUtil.blueGreen("Whispering Crossroads");
-            case 2: return ColorUtil.blueBright("Fungal Lumewood Forest");
+            case 1: return ColorUtil.blueGreen("Origo Forest");
+            case 2: return ColorUtil.blueBright("Cabatingan Valley");
             case 3: return ColorUtil.brightPurpleBold("Ruins of a Fallen Star");
-            case 4: return ColorUtil.brightYellowBold("Crystal Caverns");
-            case 5: return ColorUtil.brightRedBold("Root of All Worlds");
+            case 4: return ColorUtil.brightYellowBold("Sky-Splitter Pass");
+            case 5: return ColorUtil.brightRedBold("The Final Peak");
             case 6: return "Final Showdown";
             default: return "Unknown Territory";
         }
