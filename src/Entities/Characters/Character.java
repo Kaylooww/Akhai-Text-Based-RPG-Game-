@@ -320,7 +320,7 @@ public abstract class Character extends Entity {
                 }
             }
         } else if (inventory.getIsFull()) {
-            System.out.println(ColorUtil.brightRedBold("\t\t\tInventory is full!"));
+            System.out.println(ColorUtil.brightRedBold("\t\t\tInventory is full! Somehow you are too lazy to organize your bag and threw away the "+item.getName()+"."));
         }
     }
     public void buyItem(Item item, int quantity){

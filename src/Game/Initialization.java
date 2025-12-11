@@ -16,8 +16,8 @@ public class Initialization {
         //Items
         items.add(new HealingPotion("HP001",ColorUtil.blueGreen("Lesser Healing Potion"), "<Empty>", 12, 0, 7, Rarity.COMMON, 30));
         items.add(new HealingPotion("HP002", ColorUtil.blueBright("Healing Potion"), "<Empty>", 12, 0, 14, Rarity.RARE, 50));
-        items.add(new HealingPotion("HP003", ColorUtil.brightPurpleBold("Greater Healing Potion"), "<Empty>", 12, 1, 20, Rarity.EPIC, 70));
-        items.add(new HealingPotion("HP004", ColorUtil.brightYellowBold("Legendary Healing Potion"), "<Empty>", 12, 1, 25, Rarity.LEGENDARY, 100));
+        items.add(new HealingPotion("HP003", ColorUtil.brightPurpleBold("Greater Healing Potion"), "<Empty>", 12, 0, 20, Rarity.EPIC, 70));
+        items.add(new HealingPotion("HP004", ColorUtil.brightYellowBold("Legendary Healing Potion"), "<Empty>", 12, 0, 25, Rarity.LEGENDARY, 100));
 
         items.add(new EnergyPotion("EP001", ColorUtil.blueGreen("Lesser Energy Potion"), "<Empty>", 12, 0, 3, Rarity.COMMON, 20));
         items.add(new EnergyPotion("EP002", ColorUtil.blueBright("Energy Potion"), "<Empty>", 12, 0, 9, Rarity.RARE, 40));
@@ -40,7 +40,7 @@ public class Initialization {
         items.add(new SpeedPotion("SP004", ColorUtil.brightYellowBold("Legendary Speed Potion"), "<Empty>", 5, 0, 25, Rarity.LEGENDARY, 10));
 
         items.add(new EvasivenessPotion("EVP001", ColorUtil.blueGreen("Lesser Evasiveness Potion"), "Slightly reduces enemy accuracy", 5, 0, 5, Rarity.COMMON, 0.05));
-        items.add(new EvasivenessPotion("EVP002", ColorUtil.blueBright("Evasiveness Potion"), "Reduces enemy accuracy", 5, 1, 10, Rarity.RARE, 0.8));
+        items.add(new EvasivenessPotion("EVP002", ColorUtil.blueBright("Evasiveness Potion"), "Reduces enemy accuracy", 5, 0, 10, Rarity.RARE, 0.8));
         items.add(new EvasivenessPotion("EVP003", ColorUtil.brightPurpleBold("Greater Evasiveness Potion"), "Greatly reduces enemy accuracy", 5, 0, 15, Rarity.EPIC, 0.11));
         items.add(new EvasivenessPotion("EVP004", ColorUtil.brightYellowBold("Legendary Evasiveness Potion"), "Massively reduces enemy accuracy", 5, 0, 25, Rarity.LEGENDARY, 0.15));
     }

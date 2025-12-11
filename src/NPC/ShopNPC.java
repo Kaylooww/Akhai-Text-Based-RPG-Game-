@@ -235,7 +235,7 @@ public class ShopNPC extends NPC{
                     }
                     if(player.getCurrency() > quantity * purchasedItem.getValue()){
                         if(player.getInventory().getIsFull() && !player.hasItem(purchasedItem)){
-                            System.out.println("Inventory is full!");
+                            System.out.println(ColorUtil.brightRedBold("Inventory is full!"));
                             break;
                         }else{
                             player.buyItem(purchasedItem, quantity);
