@@ -2,6 +2,7 @@ package NPC;
 
 import java.util.Scanner;
 import Entities.Characters.Character;
+import Items.Item;
 
 public abstract class NPC {
     protected Scanner scan = new Scanner(System.in);
@@ -34,4 +35,22 @@ public abstract class NPC {
         }
         return input;
     }
+    public int getIntInput(String prompt) {
+        int input;
+        while (true) {
+            System.out.print(prompt);
+            try {
+                input = Integer.parseInt(scan.nextLine());
+                if(input < 0){
+                    System.out.println("Please enter a valid number.");
+                    continue;
+                }
+                break;
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a valid number.");
+            }
+        }
+        return input;
+    }
+
 }
