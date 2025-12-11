@@ -291,7 +291,6 @@ public class Game {
             System.out.println(ColorUtil.brightCyanBold("   Chapter " + i + ": ") + getLevelName(i) + " - " + status);
         }
         System.out.println(ColorUtil.blueBright("╚════════════════════════════════════════════════════╝"));
-        delay(500);
     }
     private String getLevelName(int level) {
         switch(level) {
@@ -373,8 +372,6 @@ public class Game {
                     viewCurrentStory();  // NEW
                     break;
                 case 6:
-                    //TODO before next level must fight boss that correlates to the story
-                    //add boss before next chapter and must win in order to proceed
                     if(attemptChapterProgression()){
                         if(battleChapterBoss()){
                             proceedToNextChapter();
@@ -382,8 +379,9 @@ public class Game {
                     }
                     break;
                 case 7:
-                    System.out.println(ColorUtil.brightYellowBold("In this world of Akhai, every victory earns you loot,\ngold, and strength! Explore, defeat monsters, and \nstrengthen your character to become the hero destined \nto reclaim the Lost Akhai!"));
-                    System.out.println(ColorUtil.brightCyanBold("[Press ENTER to Continue Game]"));
+                    System.out.println(ColorUtil.brightYellowBold("\nIn this world of Akhai, every victory earns you loot,\ngold, and strength! Explore, defeat monsters, and \nstrengthen your character to become the hero destined \nto reclaim the Lost Akhai!"));
+                    System.out.println(ColorUtil.blueBright("\nTIP: Level up as much as possible before moving to \nthe next chapter."));
+                    System.out.println(ColorUtil.brightCyanBold("\n[Press ENTER to Continue Game]"));
                     scan.nextLine();
                     break;
                 case 8:
@@ -407,10 +405,11 @@ public class Game {
             String rightBorder = "═".repeat(totalWidth - padding - titleLength - 1) + "╗";
             delay(500);
             System.out.println(ColorUtil.blueBright(leftBorder) + ColorUtil.brightCyanBold(title) + ColorUtil.blueBright(rightBorder));
-            String playerHealthBar = createHealthBar(player, 40);
-            String playerEnergyBar = createEnergyBar(player, 40);
+            String playerExpBar = createExperienceBar(player, 37);
+            String playerHealthBar = createHealthBar(player, 37);
+            String playerEnergyBar = createEnergyBar(player, 37);
 
-            System.out.println("   " + ColorUtil.green(playerHealthBar) + "\n   " + playerEnergyBar);
+            System.out.println(ColorUtil.green("   " + playerHealthBar + " HP\n   ") + playerEnergyBar + "\n   " + ColorUtil.cyan(playerExpBar + " Exp"));
             System.out.println(ColorUtil.blueBright("╚════════════════════════════════════════════════════╝"));
             delay(500);
             System.out.println(ColorUtil.blueBright("╔════════════════════════════════════════════════════╗"));
@@ -453,9 +452,7 @@ public class Game {
                     break;
                 case 6:
                     //add final boss
-                    //TODO battle finale boss (Demon King Din) must correlate to the story
                     battle(player, new Boss.DemonKingDin(), 3);
-                    //TODO story ends after winning the battle
                     if(player.getHealth() > 0) {
                         storyManager.playEndingDialogue();
                         gameRunning = false; // This ends the game
@@ -474,12 +471,10 @@ public class Game {
 
     public void explore() {
         player.setIsExploring(true);
-
         System.out.println(ColorUtil.brightYellowBold("\n\t\tYou explore ") + getLevelName(currentChapter) + ColorUtil.brightYellowBold("..."));
         delay(1000);
         // Different encounter rates based on level
-        double encounterRate = 0.75 + (currentChapter * 0.05);
-        if (Math.random() <= encounterRate) {
+        if (Math.random() <= 0.9) {
             if(currentChapter < 3) {
                 System.out.println(ColorUtil.darkRed("\t\t🚨 You encountered a Common enemy!"));
                 battleCommon();
@@ -497,7 +492,7 @@ public class Game {
                     battleElite();
                 } else {
                     if(EncounterZed) {
-                        delay(2500);
+                        delay(1500);
                         String[] bannerLines = {
                                 "░███████      ░███    ░███    ░██   ░██████  ░██████████ ░█████████  ░██ ",
                                 "░██   ░██    ░██░██   ░████   ░██  ░██   ░██ ░██         ░██     ░██ ░██ ",
@@ -533,12 +528,12 @@ public class Game {
                     }
                 }
             } else {
-                if(Math.random() >= 0.40) {
+                if(Math.random() >= 0.50) {
                     System.out.println(ColorUtil.darkRed("\t\t🚨 Warning! You encountered an Elite enemy!"));
                     battleElite();
                 } else {
                     if(EncounterZed) {
-                        delay(2500);
+                        delay(1500);
                         String[] bannerLines = {
                                 "░███████      ░███    ░███    ░██   ░██████  ░██████████ ░█████████  ░██ ",
                                 "░██   ░██    ░██░██   ░████   ░██  ░██   ░██ ░██         ░██     ░██ ░██ ",
@@ -576,12 +571,12 @@ public class Game {
             }
         } else {
             // Chance for finding items or hidden events
-            if (Math.random() < 0.8) {
+            if (Math.random() < 0.9) {
                 findHiddenTreasure();
-                delay(800);
+                delay(500);
             } else {
                 System.out.println(ColorUtil.blueGreenBold("\t\tYou found nothing of interest."));
-                delay(800);
+                delay(500);
             }
         }
         player.setIsExploring(false);
@@ -937,7 +932,7 @@ public class Game {
     private void findHiddenTreasure() {
         Random rnd = new Random();
         System.out.println(ColorUtil.brightCyanBold("\t\t\t💎 You found a hidden treasure!"));
-        int expBonus = currentChapter * rnd.nextInt(10, 16);
+        int expBonus = currentChapter * rnd.nextInt(20, 26);
         player.gainExperience(expBonus, currentChapter);
     }
     private boolean attemptChapterProgression() {
@@ -1448,7 +1443,7 @@ public class Game {
     public void battle(Character player, Boss enemy, int maxWave/*min: 2 | max: 3*/){
         for(int wave = 1; wave <= maxWave; wave++){
             if(wave == maxWave){
-                delay(2500);
+                delay(1500);
                 String[] bannerLines = {
                         "░███████      ░███    ░███    ░██   ░██████  ░██████████ ░█████████  ░██ ",
                         "░██   ░██    ░██░██   ░████   ░██  ░██   ░██ ░██         ░██     ░██ ░██ ",

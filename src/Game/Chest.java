@@ -54,7 +54,6 @@ public abstract class Chest{
         }
     }
     //100% drop rate but only once (dropped by the miniboss)
-    //TODO after defeating mini boss, it needs to drop this -for frank
     public static class MythicalChest extends Chest{
         public MythicalChest(){
             super("Mythical Chest", Rarity.MYTHICAL, 5, 5);

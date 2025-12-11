@@ -121,7 +121,7 @@ public abstract class Character extends Entity {
     public void levelUp() {
         experience -= experienceNeeded;
         level++;
-        experienceNeeded += 3;
+        experienceNeeded += 1;
         System.out.println(ColorUtil.blueBright("╔════════════════════") + ColorUtil.brightCyanBold(" LEVEL UP! ") + ColorUtil.blueBright("═════════════════════╗"));
         System.out.println(ColorUtil.brightCyanBold("   ✨ " + name + " leveled up to")+ColorUtil.brightYellowBold(" level " + level + "!"));
         System.out.println(ColorUtil.brightCyanBold("   ✨ Stats Increased!"));

@@ -98,10 +98,10 @@ public class Boss extends Enemy {
     // chap 4
     public static class Abaddon extends Boss {
         public Abaddon() {
-            super("Abaddon", 600, 2, 70, 70, 18, 0.23, 0.23, 19);
+            super("Abaddon", 500, 2, 35, 35, 15, 0.23, 0.23, 60);
             basicAttack = new EnemySkill("Soul Reaver", "A blade strike that seeks to sever the very essence of life", 1.30, 0, DamageType.PHYSICAL, TargetType.SINGLE);
-            skillAttack = new EnemySkill("[Skill] Plague Wind", "Releases a corrosive gust that decays all it touches", 1.80, 40, DamageType.PHYSICAL, TargetType.SINGLE);
-            ultimateAttack = new EnemySkill("[ULTIMATE] Apocalypse Call", "Summons the end of days in a cataclysmic explosion of power", 2.50, 80, DamageType.PHYSICAL, TargetType.SINGLE);
+            skillAttack = new EnemySkill("[Skill] Plague Wind", "Releases a corrosive gust that decays all it touches", 1.50, 40, DamageType.PHYSICAL, TargetType.SINGLE);
+            ultimateAttack = new EnemySkill("[ULTIMATE] Apocalypse Call", "Summons the end of days in a cataclysmic explosion of power", 2.10, 80, DamageType.PHYSICAL, TargetType.SINGLE);
         }
     }
 
@@ -128,7 +128,7 @@ public class Boss extends Enemy {
     // chap 1
     public static class Frankenstein extends Boss {
         public Frankenstein() {
-            super("Frankenstein", 160, 1, 40, 40, 10, 0.16, 0.16, 16);
+            super("Frankenstein", 100, 1, 40, 40, 10, 0.16, 0.16, 16);
             basicAttack = new EnemySkill("Telekinetic Slam", "Uses psychic power to strike from an unexpected angle", 1.20, 0, DamageType.PHYSICAL, TargetType.SINGLE);
             skillAttack = new EnemySkill("[Skill] Void Warp", "Instantly teleports behind the target for a surprise attack", 1.40, 40, DamageType.PHYSICAL, TargetType.SINGLE);
             ultimateAttack = new EnemySkill("[ULTIMATE] Enderman's Wrath", "Unleashes the full power of the void in a chaotic burst", 1.90, 80, DamageType.PHYSICAL, TargetType.SINGLE);

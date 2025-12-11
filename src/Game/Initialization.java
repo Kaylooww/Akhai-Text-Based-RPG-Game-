@@ -17,12 +17,12 @@ public class Initialization {
         items.add(new HealingPotion("HP001",ColorUtil.blueGreen("Lesser Healing Potion"), "<Empty>", 12, 0, 7, Rarity.COMMON, 30));
         items.add(new HealingPotion("HP002", ColorUtil.blueBright("Healing Potion"), "<Empty>", 12, 0, 14, Rarity.RARE, 50));
         items.add(new HealingPotion("HP003", ColorUtil.brightPurpleBold("Greater Healing Potion"), "<Empty>", 12, 1, 20, Rarity.EPIC, 70));
-        items.add(new HealingPotion("HP004", ColorUtil.brightYellowBold("Legendary Healing Potion"), "<Empty>", 12, 1, 30, Rarity.LEGENDARY, 100));
+        items.add(new HealingPotion("HP004", ColorUtil.brightYellowBold("Legendary Healing Potion"), "<Empty>", 12, 1, 25, Rarity.LEGENDARY, 100));
 
         items.add(new EnergyPotion("EP001", ColorUtil.blueGreen("Lesser Energy Potion"), "<Empty>", 12, 0, 3, Rarity.COMMON, 20));
         items.add(new EnergyPotion("EP002", ColorUtil.blueBright("Energy Potion"), "<Empty>", 12, 0, 9, Rarity.RARE, 40));
         items.add(new EnergyPotion("EP003", ColorUtil.brightPurpleBold("Greater Energy Potion"), "<Empty>", 12, 0, 12, Rarity.EPIC, 60));
-        items.add(new EnergyPotion("EP004", ColorUtil.brightYellowBold("Legendary Energy Potion"), "<Empty>", 12, 0, 18, Rarity.LEGENDARY, 80));
+        items.add(new EnergyPotion("EP004", ColorUtil.brightYellowBold("Legendary Energy Potion"), "<Empty>", 12, 0, 15, Rarity.LEGENDARY, 80));
 
         items.add(new PhysicalDamagePotion("PDP001", ColorUtil.blueGreen("Lesser Physical Potion"), "<Empty>", 5, 0, 5, Rarity.COMMON, 0.24));
         items.add(new PhysicalDamagePotion("PDP002", ColorUtil.blueBright("Physical Potion"), "<Empty>", 5, 0, 10, Rarity.RARE, 0.36));
