@@ -209,6 +209,7 @@ public class ShopNPC extends NPC{
 
             System.out.println(ColorUtil.brightYellowBold("💰 CURRENCY: "+player.getCurrency()));
             System.out.println(ColorUtil.brightCyanBold("\n["+(shopItems.size()+1)+"] Exit"));
+
             int choice = getIntInput("Select item to buy: ", 1, shopItems.size()+1);
             if(choice != shopItems.size()+1){
                 Item purchasedItem = shopItems.get(choice-1);
@@ -224,7 +225,7 @@ public class ShopNPC extends NPC{
 
                     System.out.println(ColorUtil.brightPurpleBold("════════════════════ BUYING ITEM ═════════════════════"));
                     purchasedItem.displayInfo();
-                    int quantity = getIntInput("\nHow many would you like to buy? (0-"+(purchasedItem.getMaxStack() - purchasedItem.getQuantity())+"): ",0, purchasedItem.getMaxStack());
+                    int quantity = getIntInput("\nHow many would you like to buy? (0-"+(purchasedItem.getMaxStack() - purchasedItem.getQuantity())+"): ");
                     if(quantity == 0){
                         break;
                     }

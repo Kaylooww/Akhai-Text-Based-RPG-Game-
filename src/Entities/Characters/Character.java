@@ -3,6 +3,7 @@ package Entities.Characters;
 import Entities.Entity;
 import Items.*;
 import Items.Weapons.Weapon;
+import Items.Weapons.WeaponType;
 import Skills.*;
 import StatusEffects.*;
 import TextFormat.ColorUtil;
@@ -36,10 +37,10 @@ public abstract class Character extends Entity {
     public Character(String name, int health, ClassType classType, int physicalDamage, int magicDamage, int defense, double physicalResistance, double magicResistance, int speed) {
         super(name, health, physicalDamage, magicDamage, defense, physicalResistance, magicResistance, speed);
         this.classType = classType;
-        this.equippedWeapon = new Weapon();
-        this.basicAttack = new UnarmedSkill("Punch", "A basic strike delivered with quick force", 0.5, 0, DamageType.PHYSICAL, TargetType.SINGLE);
-        this.skillAttack = new UnarmedSkill("Super Punch", "A strong blow that hits with enhanced power", 0.8, 40, DamageType.PHYSICAL, TargetType.SINGLE);
-        this.ultimateAttack = new UnarmedSkill("Ultimate Punch", "A devastating punch that maximizes raw strength", 1.2, 80, DamageType.PHYSICAL, TargetType.SINGLE);
+        this.equippedWeapon = new Weapon("", "None", WeaponType.NONE, "Empty", new UnarmedSkill("Punch", "A basic strike delivered with quick force", 0.5, 0, DamageType.PHYSICAL, TargetType.SINGLE), new UnarmedSkill("Super Punch", "A strong blow that hits with enhanced power", 0.8, 40, DamageType.PHYSICAL, TargetType.SINGLE), new UnarmedSkill("Ultimate Punch", "A devastating punch that maximizes raw strength", 1.2, 80, DamageType.PHYSICAL, TargetType.SINGLE), 0, Rarity.COMMON);
+        this.basicAttack = equippedWeapon.getBasicAttack();
+        this.skillAttack = equippedWeapon.getSkillAttack();
+        this.ultimateAttack = equippedWeapon.getUltimateAttack();
         this.evasiveness = 0.90;
         this.maxEvasiveness = evasiveness;
     }
@@ -363,10 +364,10 @@ public abstract class Character extends Entity {
     public  void unequipWeapon(){
         System.out.println(equippedWeapon.getName()+" unequipped!");
         this.equippedWeapon.setIsEquipped(false);
-        this.equippedWeapon = new Weapon();
-        this.basicAttack = new UnarmedSkill("Punch", "", 1.0, 0, DamageType.PHYSICAL, TargetType.SINGLE);
-        this.skillAttack = new UnarmedSkill("Jab", "", 1.1, 0, DamageType.PHYSICAL, TargetType.SINGLE);
-        this.ultimateAttack = new UnarmedSkill("Kick", "", 1.2, 0, DamageType.PHYSICAL, TargetType.SINGLE);
+        this.equippedWeapon = new Weapon("", "None", WeaponType.NONE, "Empty", new UnarmedSkill("Punch", "A basic strike delivered with quick force", 0.5, 0, DamageType.PHYSICAL, TargetType.SINGLE), new UnarmedSkill("Super Punch", "A strong blow that hits with enhanced power", 0.8, 40, DamageType.PHYSICAL, TargetType.SINGLE), new UnarmedSkill("Ultimate Punch", "A devastating punch that maximizes raw strength", 1.2, 80, DamageType.PHYSICAL, TargetType.SINGLE), 0, Rarity.COMMON);
+        this.basicAttack = equippedWeapon.getBasicAttack();
+        this.skillAttack = equippedWeapon.getSkillAttack();
+        this.ultimateAttack = equippedWeapon.getUltimateAttack();
     }
     public void setExperience(int experience) {
         this.experience = experience;
