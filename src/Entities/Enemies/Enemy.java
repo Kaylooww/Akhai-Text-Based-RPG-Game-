@@ -3,8 +3,8 @@ package Entities.Enemies;
 import Entities.Entity;
 
 public abstract class Enemy extends Entity {
-    public Enemy(String name, int health, int physicalDamage, int magicDamage, int defense, double physicalResistance, double magicResistance, int speed) {
-        super(name, health, physicalDamage, magicDamage, defense, physicalResistance, magicResistance, speed);
+    public Enemy(String name, int health, int physicalDamage, int magicDamage, int defense, double resistance,  int speed) {
+        super(name, health, physicalDamage, magicDamage, defense, resistance, speed);
         this.evasiveness = 0.95;
         this.maxEvasiveness = evasiveness;
     }

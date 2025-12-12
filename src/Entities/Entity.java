@@ -1,6 +1,7 @@
 package Entities;
 
 import StatusEffects.StatusEffect;
+
 import java.util.*;
 
 public abstract class Entity {
@@ -10,8 +11,7 @@ public abstract class Entity {
     protected int physicalDamage;
     protected int magicDamage;
     protected int defense;
-    protected double physicalResistance;
-    protected double magicResistance;
+    protected double resistance;
     protected int speed;
     protected double evasiveness;
     protected List<StatusEffect> statusEffects = new ArrayList<>();
@@ -19,33 +19,26 @@ public abstract class Entity {
     protected int maxHealth;
     protected double maxEvasiveness;
 
-    public Entity(String name, int health, int physicalDamage, int magicDamage, int defense, double physicalResistance, double magicResistance, int speed) {
+    public Entity(String name, int health, int physicalDamage, int magicDamage, int defense, double resistance, int speed) {
         this.name = name;
         this.health = health;
         this.maxHealth = health;
         this.physicalDamage = physicalDamage;
         this.magicDamage = magicDamage;
         this.defense = defense;
-        this.physicalResistance = physicalResistance;
-        this.magicResistance = magicResistance;
+        this.resistance = resistance;
         this.speed = speed;
     }
 
     // Abstract attack method for player to use
     public abstract int attack();
 
-    public int takeDamage(double damage, int defense, double physicalResistance, double magicResistance) {
-        double actualDamage = damage - defense;
-        //added this simple if statement to counter negative damage issues
-        if(actualDamage < 0){
-            actualDamage = 1;
-        }
-        int oldHealth = health;
-        health -= (int) actualDamage;
+    public int takeDamage(double damage, int defense, double resistance) {
 
-        if (health <= 0) {
-            health = 0;
-        }
+        double actualDamage = damage * (1 - resistance) - defense;
+        if (actualDamage < 1) actualDamage = 1;
+
+        health -= (int) actualDamage;
 
         return (int) actualDamage;
     }
@@ -53,65 +46,11 @@ public abstract class Entity {
     public void addStatusEffect(StatusEffect statusEffect) {
         statusEffects.add(statusEffect);
     }
-    public void removeStatusEffect(StatusEffect statusEffect) {
-        statusEffects.remove(statusEffect);
-    }
-    public void modifyStatPercentage(StatType statType, double value) {
-        switch (statType) {
-            case PHYSICAL_DAMAGE:
-                physicalDamage += physicalDamage * value;
-                break;
-            case MAGIC_DAMAGE:
-                magicDamage += magicDamage * value;
-                break;
-            case DEFENSE:
-                defense += defense * value;
-                break;
-            case PHYSICAL_RESISTANCE:
-                physicalResistance += physicalResistance * value;
-                break;
-            case MAGIC_RESISTANCE:
-                magicResistance += magicResistance * value;
-                break;
-            case SPEED:
-                speed += speed * value;
-                break;
-            case ACCURACY:
-                evasiveness += evasiveness * value;
-        }
-    }
-    public void modifyStatFlat(StatType statType, int value){
-        switch (statType) {
-            case PHYSICAL_DAMAGE:
-                physicalDamage += value;
-                break;
-            case MAGIC_DAMAGE:
-                magicDamage += value;
-                break;
-            case DEFENSE:
-                defense += value;
-                break;
-            case PHYSICAL_RESISTANCE:
-                physicalResistance += value;
-                break;
-            case MAGIC_RESISTANCE:
-                magicResistance += value;
-                break;
-            case SPEED:
-                speed += value;
-                break;
-            case ACCURACY:
-                evasiveness += value;
-        }
-    }
     public void checkStatusEffect(){
         for(int i = 0; i < statusEffects.size(); i++){
             statusEffects.get(i).onTurnStart(this);
             statusEffects.get(i).onTurnEnd(this);
         }
-    }
-    public boolean hasEffect(StatusEffect statusEffect){
-        return statusEffects.contains(statusEffect);
     }
 
     public void setHealth(int health) {this.health = health;}
@@ -132,7 +71,6 @@ public abstract class Entity {
     public int getMaxHealth() {
         return maxHealth;
     }
-    public int getShield() {return shield;}
     public int getPhysicalDamage(){
         return physicalDamage;
     }
@@ -142,11 +80,8 @@ public abstract class Entity {
     public int getDefense(){
         return defense;
     }
-    public double getPhysicalResistance(){
-        return physicalResistance;
-    }
-    public double getMagicResistance(){
-        return magicResistance;
+    public double getResistance(){
+        return resistance;
     }
     public int getSpeed(){
         return speed;

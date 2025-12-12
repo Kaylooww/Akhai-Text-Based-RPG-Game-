@@ -7,7 +7,6 @@ import Items.Weapons.WeaponType;
 import Skills.*;
 import StatusEffects.*;
 import TextFormat.ColorUtil;
-import TextFormat.ConsoleColors;
 
 import java.util.Random;
 import java.text.DecimalFormat;
@@ -35,7 +34,7 @@ public abstract class Character extends Entity {
     protected Random random = new Random();
 
     public Character(String name, int health, ClassType classType, int physicalDamage, int magicDamage, int defense, double physicalResistance, double magicResistance, int speed) {
-        super(name, health, physicalDamage, magicDamage, defense, physicalResistance, magicResistance, speed);
+        super(name, health, physicalDamage, magicDamage, defense, physicalResistance, speed);
         this.classType = classType;
         this.equippedWeapon = new Weapon("", "None", WeaponType.NONE, "Empty", new UnarmedSkill("Punch", "A basic strike delivered with quick force", 0.5, 0, DamageType.PHYSICAL, TargetType.SINGLE), new UnarmedSkill("Super Punch", "A strong blow that hits with enhanced power", 0.8, 40, DamageType.PHYSICAL, TargetType.SINGLE), new UnarmedSkill("Ultimate Punch", "A devastating punch that maximizes raw strength", 1.2, 80, DamageType.PHYSICAL, TargetType.SINGLE), 0, Rarity.COMMON);
         this.basicAttack = equippedWeapon.getBasicAttack();
@@ -134,8 +133,7 @@ public abstract class Character extends Entity {
         physicalDamage += 2;
         magicDamage += 2;
         defense += 1;
-        magicResistance += 0.01;
-        physicalResistance += 0.01;
+        resistance += 0.01;
 
         System.out.println(ColorUtil.brightCyanBold("   💖️ Max HP increased: " + oldMaxHealth + " → " + maxHealth));
         System.out.println(ColorUtil.brightCyanBold("   🗡️ Attack stat +2"));
@@ -201,9 +199,8 @@ public abstract class Character extends Entity {
         System.out.println(ColorUtil.brightCyanBold("   💖 HP: " + health + "/" + maxHealth));
         System.out.println(ColorUtil.brightCyanBold("    ⚡ Energy: " + energy + "/" + maxEnergy));
         System.out.println(ColorUtil.brightCyanBold("   🗡️ Physical Attack: " + (hasStatusEffect("PhysicalDamageBoost") ? "↑" : "") + physicalDamage));
-        System.out.println(ColorUtil.brightCyanBold("   🛡️ Physical Resistance: " + df.format(physicalResistance * 100) + "%"));
+        System.out.println(ColorUtil.brightCyanBold("   🛡️ Resistance: " + df.format(resistance * 100) + "%"));
         System.out.println(ColorUtil.brightCyanBold("   🔮 Magic Attack: " + (hasStatusEffect("MagicalDamageBoost") ? "↑" : "") + magicDamage));
-        System.out.println(ColorUtil.brightCyanBold("   🛡️ Magic Resistance: " + df.format(magicResistance * 100) + "%"));
         System.out.println(ColorUtil.brightCyanBold("   🛡️ Defense: " + defense));
         System.out.println(ColorUtil.brightCyanBold("   🏃 Speed: " + (hasStatusEffect("SpeedBoost") ? "↑" : "") + speed));
         System.out.println(ColorUtil.brightCyanBold("   ✨ Ultimate Charge: " + ultimateCounter + "/" + maxUltimateCounter));
@@ -320,7 +317,7 @@ public abstract class Character extends Entity {
                 }
             }
         } else if (inventory.getIsFull()) {
-            System.out.println(ColorUtil.brightRedBold("\t\t\tInventory is full! Somehow you are too lazy to organize your bag and threw away the "+item.getName()+"."));
+            System.out.println(ColorUtil.brightRedBold("\t\t\tInventory is full! Somehow you are too lazy to organize \nyour bag and threw away the "+item.getName()+"."));
         }
     }
     public void buyItem(Item item, int quantity){
@@ -420,12 +417,6 @@ public abstract class Character extends Entity {
     }
     public int getCurrency(){
         return currency;
-    }
-    public boolean getIsExploring(){
-        return isExploring;
-    }
-    public boolean getInBattle(){
-        return  inBattle;
     }
 
     public void delay(int delay) {

@@ -5,16 +5,12 @@ import Entities.Characters.*;
 import Entities.Characters.Character;
 import Entities.Entity;
 import Items.*;
-import Items.Weapons.*;
 import NPC.*;
-import Skills.WeaponSkill;
-import StatusEffects.DamageOverTimeEffects.*;
 import StatusEffects.StatusEffect;
 import Story.*;
 import TextFormat.ColorUtil;
 import TextFormat.ConsoleColors;
 
-import java.awt.*;
 import java.text.DecimalFormat;
 import java.util.*;
 import java.util.List;
@@ -22,14 +18,11 @@ import java.util.List;
 public class Game {
     private Scanner scan = new Scanner(System.in);
     private Character player;
-    private List<Enemy> enemies = new ArrayList<>();
-    private List<NPC> npcs = new ArrayList<>();
     private List<Item>  items = new ArrayList<>();
-    private List<StatusEffect> status = new ArrayList<>();
     private int currentChapter = 1;
     private boolean gameRunning = true;
     private boolean inBattle = false;
-    boolean EncounterZed = true;
+    private boolean EncounterZed = true;
     private StoryManager storyManager;
     private final int MAX_LEVEL = 5;
     private boolean[] levelsCompleted = new boolean[MAX_LEVEL + 1];
@@ -1023,7 +1016,7 @@ public class Game {
         System.out.println(ColorUtil.darkRed("\t\t🚨 A wild " + enemy.getName() + " appears!"));
         delay(1000);
 
-        int baseExp = 40;
+        int baseExp = 50;
 
         int playerCurrentSpeed = player.getSpeed();
         int playerOriginalSpeed = player.getSpeed();
@@ -1066,7 +1059,7 @@ public class Game {
                 // Player gets a free turn after resurrection
                 System.out.println(ColorUtil.brightYellowBold("\n⭐ " + player.getName() + " used basic attack after resurrection!"));
                 damage = player.getBasicAttack().execute(player);
-                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getPhysicalResistance(), enemy.getMagicResistance());
+                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getResistance());
                 System.out.println(ColorUtil.brightGreenBold("\t\tYou dealt " + actualDamage + " damage to " + enemy.getName()));
 
                 //Reset player speed after resurrection free turn
@@ -1092,7 +1085,7 @@ public class Game {
         System.out.println(ColorUtil.darkRed("\t\t🚨 A wild " + enemy.getName() + " appears!"));
         delay(1000);
 
-        int baseExp = 50;
+        int baseExp = 60;
 
         int playerCurrentSpeed = player.getSpeed();
         int playerOriginalSpeed = player.getSpeed();
@@ -1135,7 +1128,7 @@ public class Game {
                 // Player gets a free turn after resurrection
                 System.out.println(ColorUtil.brightYellowBold("\n⭐ " + player.getName() + " gets a free attack after resurrection!"));
                 damage = player.getBasicAttack().execute(player);
-                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getPhysicalResistance(), enemy.getMagicResistance());
+                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getResistance());
                 System.out.println(ColorUtil.brightGreenBold("\t\tYou dealt " + actualDamage + " damage to " + enemy.getName()));
 
                 //Reset player speed after resurrection free turn
@@ -1161,7 +1154,7 @@ public class Game {
         System.out.println(ColorUtil.brightRedBold("\t\t\t🚨 BOSS " + enemy.getName() + " appears!"));
         delay(1000);
 
-        int baseExp = 60;
+        int baseExp = 90;
 
         int playerCurrentSpeed = player.getSpeed();
         int playerOriginalSpeed = player.getSpeed();
@@ -1208,7 +1201,7 @@ public class Game {
                 // Player gets a free turn after resurrection
                 System.out.println(ColorUtil.brightYellowBold("\n⭐ " + player.getName() + " gets a free attack after resurrection!"));
                 damage = player.getBasicAttack().execute(player);
-                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getPhysicalResistance(), enemy.getMagicResistance());
+                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getResistance());
                 System.out.println(ColorUtil.brightGreenBold("\t\tYou dealt " + actualDamage + " damage to " + enemy.getName()));
 
                 //Reset player speed after resurrection free turn
@@ -1279,7 +1272,7 @@ public class Game {
                 // Player gets a free turn after resurrection
                 System.out.println(ColorUtil.brightYellowBold("\n⭐ " + player.getName() + " gets a free attack after resurrection!"));
                 damage = player.getBasicAttack().execute(player);
-                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getPhysicalResistance(), enemy.getMagicResistance());
+                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getResistance());
                 System.out.println(ColorUtil.brightGreenBold("\t\tYou dealt " + actualDamage + " damage to " + enemy.getName()));
 
                 //Reset player speed after resurrection free turn
@@ -1308,7 +1301,7 @@ public class Game {
         System.out.println(ColorUtil.brightRedBold("\t\t🚨 Careful! " + enemy.getName() + " appears!"));
         delay(1000);
 
-        int baseExp = 50;
+        int baseExp = 60;
 
         int playerCurrentSpeed = player.getSpeed();
         int playerOriginalSpeed = player.getSpeed();
@@ -1350,7 +1343,7 @@ public class Game {
                 // Player gets a free turn after resurrection
                 System.out.println(ColorUtil.brightYellowBold("\n⭐ " + player.getName() + " gets a free attack after resurrection!"));
                 damage = player.getBasicAttack().execute(player);
-                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getPhysicalResistance(), enemy.getMagicResistance());
+                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getResistance());
                 System.out.println(ColorUtil.brightGreenBold("\t\tYou dealt " + actualDamage + " damage to " + enemy.getName()));
 
                 //Reset player speed after resurrection free turn
@@ -1375,7 +1368,7 @@ public class Game {
         System.out.println(ColorUtil.brightRedBold("\t\t🚨 BOSS " + enemy.getName() + " appears!"));
         delay(1000);
 
-        int baseExp = 60;
+        int baseExp = 90;
 
         int playerCurrentSpeed = player.getSpeed();
         int playerOriginalSpeed = player.getSpeed();
@@ -1423,7 +1416,7 @@ public class Game {
                 // Player gets a free turn after resurrection
                 System.out.println(ColorUtil.brightYellowBold("\n⭐ " + player.getName() + " gets a free attack after resurrection!"));
                 damage = player.getBasicAttack().execute(player);
-                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getPhysicalResistance(), enemy.getMagicResistance());
+                int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getResistance());
                 System.out.println(ColorUtil.brightGreenBold("\t\tYou dealt " + actualDamage + " damage to " + enemy.getName()));
 
                 //Reset player speed after resurrection free turn
@@ -1553,7 +1546,7 @@ public class Game {
                 if(damage != 0){
                     // Check player accuracy
                     if (playerHits(enemy)) {
-                        int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getPhysicalResistance(), enemy.getMagicResistance());
+                        int actualDamage = enemy.takeDamage(damage, enemy.getDefense(), enemy.getResistance());
                         System.out.println(ColorUtil.brightGreenBold("\t\tYou dealt " + actualDamage + " damage to " + enemy.getName()));
                         delay(1000);
                     } else {
@@ -1565,7 +1558,7 @@ public class Game {
             } else {
                 // Check enemy accuracy
                 if (enemyHits(player)) {
-                    int actualEnemyDamage = player.takeDamage(damage, player.getDefense(), player.getPhysicalResistance(), player.getMagicResistance());
+                    int actualEnemyDamage = player.takeDamage(damage, player.getDefense(), player.getResistance());
                     System.out.println(ColorUtil.redBright("\t\t" + enemy.getName() + " dealt " + actualEnemyDamage + " damage to you!"));
                     delay(1000);
                 } else {
