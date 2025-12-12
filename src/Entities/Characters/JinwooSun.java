@@ -5,7 +5,7 @@ import java.util.*;
 public class JinwooSun extends Character {
     //Test OP
     public JinwooSun(String name){
-        super(name, 4000, ClassType.SUNJINWOO, 1000, 1000, 100, 0.38, 0.38, 40);
+        super(name, 4000, ClassType.SUNJINWOO, 1000, 1000, 100, 0.38, 40);
         this.level = 30;
         this.currency = 99999;
     }
@@ -19,7 +19,7 @@ public class JinwooSun extends Character {
 
     //Test Custom
 //    public JinwooSun(String name){
-//        super(name, 5, ClassType.SUNJINWOO, 77, 77, 33, 0.29, 0.29, 17);
+//        super(name, 5, ClassType.SUNJINWOO, 200, 800, 33, 0.29, 0.29, 50);
 //        this.level = 30;
 //        this.currency = 99999;
 //    }

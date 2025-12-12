@@ -33,8 +33,8 @@ public abstract class Character extends Entity {
     protected int maxUltimateCounter = 8;
     protected Random random = new Random();
 
-    public Character(String name, int health, ClassType classType, int physicalDamage, int magicDamage, int defense, double physicalResistance, double magicResistance, int speed) {
-        super(name, health, physicalDamage, magicDamage, defense, physicalResistance, speed);
+    public Character(String name, int health, ClassType classType, int physicalDamage, int magicDamage, int defense, double resistance, int speed) {
+        super(name, health, physicalDamage, magicDamage, defense, resistance, speed);
         this.classType = classType;
         this.equippedWeapon = new Weapon("", "None", WeaponType.NONE, "Empty", new UnarmedSkill("Punch", "A basic strike delivered with quick force", 0.5, 0, DamageType.PHYSICAL, TargetType.SINGLE), new UnarmedSkill("Super Punch", "A strong blow that hits with enhanced power", 0.8, 40, DamageType.PHYSICAL, TargetType.SINGLE), new UnarmedSkill("Ultimate Punch", "A devastating punch that maximizes raw strength", 1.2, 80, DamageType.PHYSICAL, TargetType.SINGLE), 0, Rarity.COMMON);
         this.basicAttack = equippedWeapon.getBasicAttack();
@@ -138,8 +138,7 @@ public abstract class Character extends Entity {
         System.out.println(ColorUtil.brightCyanBold("   💖️ Max HP increased: " + oldMaxHealth + " → " + maxHealth));
         System.out.println(ColorUtil.brightCyanBold("   🗡️ Attack stat +2"));
         System.out.println(ColorUtil.brightCyanBold("   🛡️ Defense stat +1"));
-        System.out.println(ColorUtil.brightCyanBold("   🛡️ Physical Resistance stat +1%"));
-        System.out.println(ColorUtil.brightCyanBold("   🛡️ Magic Resistance stat +1%"));
+        System.out.println(ColorUtil.brightCyanBold("   🛡️ Resistance stat +1%"));
         System.out.println(ColorUtil.blueBright("╚════════════════════════════════════════════════════╝"));
     }
     public boolean canGainExperience(int chapter){

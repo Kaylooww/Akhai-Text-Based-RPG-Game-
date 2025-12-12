@@ -16,7 +16,6 @@ public abstract class Skill {
     protected int energyCost;
     protected DamageType damageType;
     protected TargetType targetType;
-    StatusEffect statusEffect;
 
     public Skill(String name, String description, double multiplier, int energyCost, DamageType damageType, TargetType targetType) {
         this.name = name;

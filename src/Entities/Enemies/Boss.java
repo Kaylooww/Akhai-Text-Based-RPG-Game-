@@ -76,7 +76,6 @@ public class Boss extends Enemy {
                 phase++;
                 health = maxHealth;
                 enteredNextPhase = true;
-                //System.out.println(ColorUtil.brightRedBold("\t\t‼️BOSS "+name+" is entering phase "+phase+"‼️"));
             }else{
                 health = 0;}
         } else if (health < oldHealth * 0.3) {
